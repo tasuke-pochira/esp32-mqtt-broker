@@ -1,0 +1,32 @@
+menu "MQTT broker"
+
+    config BROKER_AP_SSID
+        string "Wi-Fi access point SSID"
+        default "ESP32-MQTT-Broker"
+        help
+            Name of the Wi-Fi network the ESP32 opens. Clients connect to it and reach the broker at 192.168.4.1:1883.
+
+    config BROKER_AP_PASSWORD
+        string "Wi-Fi access point password"
+        default "change-me-please"
+        help
+            WPA2 password, 8 to 63 characters. Leave empty for an open network (not recommended).
+
+    config BROKER_AP_CHANNEL
+        int "Wi-Fi channel"
+        range 1 13
+        default 6
+
+    config BROKER_MQTT_USER
+        string "MQTT user name"
+        default "admin"
+        help
+            User name every client must send in CONNECT.
+
+    config BROKER_MQTT_PASSWORD
+        string "MQTT password"
+        default "change-me-please"
+        help
+            Password every client must send in CONNECT. Change it before you deploy the broker anywhere.
+
+endmenu
